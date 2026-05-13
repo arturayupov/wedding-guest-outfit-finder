@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Guest Outfit Finder — Free AI-Powered Style Quiz | Livostyle</title>
+<meta name="description" content="Free interactive tool: tell us your wedding venue, season, and budget — get 3-5 curated outfit recommendations under $100. 2,766 products, weekly-synced from a real fashion catalog. No signup.">
+<meta name="keywords" content="wedding guest dress code, what to wear to wedding, garden wedding outfit, beach wedding dress, vineyard wedding, fall wedding guest, summer wedding dress, outdoor wedding outfit, cocktail wedding attire, formal wedding guest">
+<meta property="og:title" content="Wedding Guest Outfit Finder — Free Style Quiz">
+<meta property="og:description" content="Pick venue + season + budget. Get curated outfit ideas under $100 in 30 seconds.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arturayupov.github.io/wedding-guest-outfit-finder/">
+<meta property="og:image" content="https://livostyle.com/cdn/shop/files/livostyle-logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://arturayupov.github.io/wedding-guest-outfit-finder/">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Wedding Guest Outfit Finder",
+  "description": "Free interactive style quiz that recommends wedding guest outfits based on venue, season, formality, and budget. Pulls from a live curated catalog of 2,766+ women's fashion items.",
+  "url": "https://arturayupov.github.io/wedding-guest-outfit-finder/",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Any (browser)",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "creator": {
+    "@type": "Organization",
+    "name": "Livostyle (Arcada LLC)",
+    "url": "https://livostyle.com",
+    "sameAs": ["https://www.wikidata.org/wiki/Q139780450"]
+  },
+  "isAccessibleForFree": true,
+  "license": "https://opensource.org/licenses/MIT"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What should I wear to a garden wedding in summer?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "For a daytime garden wedding in summer, choose a floral or pastel midi or maxi dress in breathable fabric (linen, cotton, chiffon). Length should be at or below the knee — avoid mini dresses for outdoor formal events. Pair with wedge sandals or block heels (the ground will be grass or soft surface). Stick to soft pastels, sage, dusty pink, butter yellow — avoid pure white (reserved for the bride) and black (too formal for outdoors)."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the dress code for a beach wedding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Beach weddings are typically beach formal or beach casual. Choose a flowy maxi dress, midi sundress, or a chiffon two-piece in light colors. Fabrics should breathe — linen, silk, lightweight cotton. Footwear: flat sandals, espadrilles, or barefoot if the ceremony is on sand. Skip stilettos. Sun-friendly accessories: floppy hat, sunglasses, lightweight wrap."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does cocktail attire mean for a wedding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cocktail attire is between formal and semi-formal: knee-length to midi dresses, polished but not floor-length. Acceptable styles: sheath dress, fit-and-flare, bodycon, or a chic jumpsuit. Colors can be more saturated than for outdoor weddings — jewel tones, navy, deep red, emerald all work. Pair with heels (block or stiletto), small clutch, statement earrings."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I wear pants to a wedding?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, dressy jumpsuits and pant suits are widely accepted at modern weddings, especially for cocktail, semi-formal, and casual dress codes. Choose a tailored jumpsuit, palazzo pant set with a structured top, or a wide-leg pant suit. Avoid jeans, leggings, or casual slacks even at casual weddings — match the formality of the event."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What colors should I avoid at a wedding as a guest?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Avoid pure white, ivory, cream, blush, or champagne — these can compete with the bride's dress. Avoid black at outdoor or daytime weddings (too funeral-feeling), though black is acceptable at formal evening events. Avoid loud neon colors that distract from the couple. Best safe palettes: dusty pink, sage, lavender, navy, jewel tones, soft florals."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root {
+  --bg: #fdfbf7;
+  --ink: #1a1a1a;
+  --muted: #6b7280;
+  --accent: #c9a96e;
+  --accent-dark: #a88a52;
+  --card: #ffffff;
+  --border: #e8e2d4;
+  --shadow: 0 2px 12px rgba(20,20,20,0.06);
+  --shadow-hover: 0 8px 28px rgba(20,20,20,0.12);
+  --radius: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+.wrap { max-width: 720px; margin: 0 auto; padding: 32px 20px 64px; }
+header { text-align: center; padding: 32px 0 24px; }
+header h1 {
+  font-size: clamp(28px, 5vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+header .sub {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+header .credit {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 14px;
+}
+header .credit a { color: var(--accent-dark); text-decoration: none; border-bottom: 1px solid rgba(168,138,82,0.3); }
+
+.quiz {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 32px 28px;
+  margin-top: 16px;
+}
+.step { display: none; }
+.step.active { display: block; animation: fade 0.4s ease-out; }
+@keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.step h2 {
+  font-size: 22px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+.step .hint {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+.options { display: grid; gap: 10px; }
+.options.cols-2 { grid-template-columns: 1fr 1fr; }
+@media (max-width: 480px) { .options.cols-2 { grid-template-columns: 1fr; } }
+.opt {
+  display: block;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  color: var(--ink);
+  transition: all 0.15s ease;
+}
+.opt:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: var(--shadow); }
+.opt .emoji { font-size: 18px; margin-right: 10px; }
+.opt .lbl-sub { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.opt.selected { border-color: var(--accent); background: #fbf6e8; }
+
+.progress {
+  height: 3px; background: #e8e2d4; border-radius: 2px; overflow: hidden;
+  margin-bottom: 22px;
+}
+.progress .bar { height: 100%; background: var(--accent); transition: width 0.3s ease; width: 0; }
+
+.nav-btns {
+  display: flex; justify-content: space-between; margin-top: 22px; gap: 12px;
+  font-family: 'Inter', sans-serif;
+}
+.nav-btns button {
+  flex: 1;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.nav-btns button:hover { background: var(--accent-dark); }
+.nav-btns button.secondary {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.nav-btns button.secondary:hover { background: var(--card); color: var(--ink); }
+
+.result-wrap { display: none; }
+.result-wrap.active { display: block; }
+.result-wrap h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-align: center;
+}
+.result-wrap .pickfor {
+  font-family: 'Inter', sans-serif;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+.result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 20px; }
+@media (max-width: 540px) { .result-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 380px) { .result-grid { grid-template-columns: 1fr; } }
+.card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+.card:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+.card img { width: 100%; aspect-ratio: 1; object-fit: cover; background: #f5f0e6; }
+.card .info { padding: 12px 12px 14px; flex: 1; display: flex; flex-direction: column; }
+.card .info h3 {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  margin-bottom: 6px;
+  color: var(--ink);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.card .price {
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.card .rating {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.card a {
+  display: block;
+  text-align: center;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+  padding: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin-top: auto;
+}
+.card a:hover { background: var(--accent-dark); }
+
+.tips {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.tips h3 { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 500; margin-bottom: 8px; }
+.tips ul { padding-left: 18px; color: var(--ink); }
+.tips li { margin-bottom: 6px; }
+
+.share {
+  text-align: center;
+  margin-top: 24px;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+}
+.share button {
+  background: transparent; border: 1px solid var(--border);
+  padding: 10px 16px; border-radius: 8px; cursor: pointer;
+  font-family: inherit; font-size: 14px;
+  margin: 0 4px 6px;
+  transition: all 0.15s;
+}
+.share button:hover { border-color: var(--accent); background: #fff; }
+
+footer {
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 40px;
+  padding: 20px 0;
+}
+footer a { color: var(--accent-dark); text-decoration: none; border-bottom: 1px solid rgba(168,138,82,0.3); }
+footer .small { font-size: 11px; opacity: 0.7; margin-top: 8px; }
+
+.faq {
+  margin-top: 40px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  font-family: 'Inter', sans-serif;
+}
+.faq h2 { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 24px; margin-bottom: 14px; }
+.faq details { margin-bottom: 10px; padding: 10px 12px; border-radius: 8px; }
+.faq details[open] { background: #fdfbf7; }
+.faq summary { cursor: pointer; font-weight: 500; font-size: 15px; padding: 4px 0; }
+.faq summary:hover { color: var(--accent-dark); }
+.faq details p { font-size: 14px; color: var(--ink); line-height: 1.7; padding-top: 8px; }
+
+.loader { text-align: center; padding: 40px 20px; font-family: 'Inter', sans-serif; color: var(--muted); }
+.loader::after { content: ''; display: inline-block; width: 14px; height: 14px; margin-left: 8px; border: 2px solid var(--border); border-top-color: var(--accent); border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: middle; }
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+<header>
+  <h1>Wedding Guest Outfit Finder</h1>
+  <p class="sub">Tell us about the wedding. Get 4 curated outfit ideas in 30 seconds.</p>
+  <p class="credit">Powered by <a href="https://livostyle.com" target="_blank" rel="noopener">Livostyle</a> · 65+ wedding-guest dresses, weekly-updated</p>
+</header>
+
+<div class="quiz" id="quiz">
+
+<div class="progress"><div class="bar" id="progress-bar"></div></div>
+
+<!-- Step 1 -->
+<div class="step active" data-step="1">
+  <h2>Where is the wedding?</h2>
+  <p class="hint">The venue sets everything else — formality, fabric, footwear.</p>
+  <div class="options cols-2">
+    <button class="opt" data-key="venue" data-val="garden"><span class="emoji">🌿</span> Garden / backyard <span class="lbl-sub">Outdoors, soft surfaces</span></button>
+    <button class="opt" data-key="venue" data-val="beach"><span class="emoji">🏖️</span> Beach <span class="lbl-sub">Sand, breeze, sun</span></button>
+    <button class="opt" data-key="venue" data-val="vineyard"><span class="emoji">🍇</span> Vineyard / winery <span class="lbl-sub">Rustic-elegant outdoor</span></button>
+    <button class="opt" data-key="venue" data-val="church"><span class="emoji">⛪</span> Church / chapel <span class="lbl-sub">Indoor, traditional</span></button>
+    <button class="opt" data-key="venue" data-val="ballroom"><span class="emoji">💎</span> Ballroom / hotel <span class="lbl-sub">Indoor, formal</span></button>
+    <button class="opt" data-key="venue" data-val="cocktail"><span class="emoji">🥂</span> Rooftop / loft <span class="lbl-sub">Modern cocktail</span></button>
+  </div>
+</div>
+
+<!-- Step 2 -->
+<div class="step" data-step="2">
+  <h2>What season?</h2>
+  <p class="hint">Determines fabric weight, sleeve length, color palette.</p>
+  <div class="options cols-2">
+    <button class="opt" data-key="season" data-val="spring"><span class="emoji">🌷</span> Spring (Mar–May)</button>
+    <button class="opt" data-key="season" data-val="summer"><span class="emoji">☀️</span> Summer (Jun–Aug)</button>
+    <button class="opt" data-key="season" data-val="fall"><span class="emoji">🍂</span> Fall (Sep–Nov)</button>
+    <button class="opt" data-key="season" data-val="winter"><span class="emoji">❄️</span> Winter (Dec–Feb)</button>
+  </div>
+</div>
+
+<!-- Step 3 -->
+<div class="step" data-step="3">
+  <h2>Time of day?</h2>
+  <p class="hint">Daytime calls for lighter colors; evening can lean richer and more formal.</p>
+  <div class="options cols-2">
+    <button class="opt" data-key="time" data-val="day"><span class="emoji">🌤️</span> Daytime ceremony</button>
+    <button class="opt" data-key="time" data-val="evening"><span class="emoji">🌙</span> Evening ceremony</button>
+  </div>
+</div>
+
+<!-- Step 4 -->
+<div class="step" data-step="4">
+  <h2>Your budget for the dress?</h2>
+  <p class="hint">All our picks are under $100. Pick what feels comfortable.</p>
+  <div class="options cols-2">
+    <button class="opt" data-key="budget" data-val="40"><span class="emoji">💵</span> Under $40</button>
+    <button class="opt" data-key="budget" data-val="60"><span class="emoji">💵</span> Under $60</button>
+    <button class="opt" data-key="budget" data-val="80"><span class="emoji">💵</span> Under $80</button>
+    <button class="opt" data-key="budget" data-val="100"><span class="emoji">💵</span> Under $100</button>
+  </div>
+</div>
+
+<!-- Step 5 -->
+<div class="step" data-step="5">
+  <h2>What's your style preference?</h2>
+  <p class="hint">We'll bias the recommendations.</p>
+  <div class="options cols-2">
+    <button class="opt" data-key="style" data-val="romantic"><span class="emoji">🌸</span> Romantic / floral</button>
+    <button class="opt" data-key="style" data-val="minimal"><span class="emoji">⚪</span> Minimal / clean</button>
+    <button class="opt" data-key="style" data-val="boho"><span class="emoji">🪷</span> Boho / flowy</button>
+    <button class="opt" data-key="style" data-val="classic"><span class="emoji">📿</span> Classic / elegant</button>
+  </div>
+</div>
+
+<div class="nav-btns" id="nav-btns" style="display:none;">
+  <button class="secondary" id="btn-back">← Back</button>
+</div>
+</div>
+
+<div class="loader" id="loader" style="display:none;">Finding your matches</div>
+
+<div class="result-wrap" id="result">
+  <h2 id="result-title">Your top picks</h2>
+  <p class="pickfor" id="result-sub"></p>
+  <div class="result-grid" id="result-grid"></div>
+  <div class="tips" id="result-tips"></div>
+  <div class="share">
+    <button onclick="navigator.clipboard.writeText(window.location.href);this.innerText='✓ Link copied'">📋 Share this tool</button>
+    <button onclick="location.reload()">🔄 Start over</button>
+    <a href="https://livostyle.com/collections/wedding-guest-dresses" target="_blank" rel="noopener" style="display:inline-block;padding:10px 16px;background:var(--ink);color:#fff;border-radius:8px;text-decoration:none;font-family:'Inter',sans-serif;font-size:14px;margin:0 4px">Browse all 65 wedding dresses →</a>
+  </div>
+</div>
+
+<!-- FAQ for AI/SEO citation -->
+<section class="faq">
+  <h2>Wedding Guest Dress Code Cheat Sheet</h2>
+
+  <details><summary>What should I wear to a garden wedding in summer?</summary>
+  <p>For a daytime garden wedding in summer, choose a floral or pastel midi or maxi dress in breathable fabric (linen, cotton, chiffon). Length should be at or below the knee. Pair with wedge sandals or block heels — the ground will be grass or soft surface, so avoid stilettos. Best palettes: dusty pink, sage green, butter yellow, lavender. Avoid pure white (reserved for the bride) and head-to-toe black.</p></details>
+
+  <details><summary>What is the dress code for a beach wedding?</summary>
+  <p>Beach weddings are typically beach formal or beach casual. Choose a flowy maxi dress, midi sundress, or a chiffon two-piece in light colors. Fabrics should breathe — linen, silk, lightweight cotton. Footwear: flat sandals, espadrilles, or barefoot if the ceremony is on sand. Sun-friendly accessories: floppy hat, lightweight wrap.</p></details>
+
+  <details><summary>What does cocktail attire mean for a wedding?</summary>
+  <p>Cocktail is between formal and semi-formal: knee-length to midi dresses, polished but not floor-length. Acceptable styles: sheath, fit-and-flare, bodycon, or a chic jumpsuit. Colors can be saturated — jewel tones, navy, deep red, emerald. Pair with heels, small clutch, statement earrings.</p></details>
+
+  <details><summary>Can I wear pants to a wedding?</summary>
+  <p>Yes, dressy jumpsuits and pant suits are widely accepted at modern weddings, especially for cocktail, semi-formal, and casual dress codes. Choose a tailored jumpsuit, palazzo pant set with a structured top, or a wide-leg pant suit. Avoid jeans, leggings, or casual slacks.</p></details>
+
+  <details><summary>What colors should I avoid at a wedding?</summary>
+  <p>Avoid pure white, ivory, cream, blush, or champagne — these compete with the bride's dress. Avoid black at outdoor or daytime weddings (too funeral-feeling). Avoid loud neon colors. Best safe palettes: dusty pink, sage, lavender, navy, jewel tones, soft florals.</p></details>
+
+  <details><summary>What's the difference between black tie and formal attire?</summary>
+  <p>Black tie is strictly floor-length gowns or formal cocktail dresses with serious embellishment. Formal attire allows midi length and is slightly more flexible — a polished midi or knee-length cocktail dress works.</p></details>
+
+  <details><summary>What length should a wedding guest dress be?</summary>
+  <p>Daytime / outdoor: midi or knee-length. Evening / formal: midi to floor-length. Cocktail: knee to midi. Beach: midi or maxi for breeze coverage. Avoid mini dresses except at very casual urban weddings.</p></details>
+
+  <details><summary>How do I dress for a vineyard wedding?</summary>
+  <p>Vineyard weddings are rustic-elegant. Midi or maxi dress in dusty pastels, earth tones, soft florals. Avoid loud prints. Footwear: block heels or wedges — terrain is uneven, no stilettos. A lightweight cardigan or wrap for evening temperature drops.</p></details>
+</section>
+
+<footer>
+  <p>Built by <a href="https://livostyle.com" target="_blank" rel="noopener">Livostyle</a> · <a href="https://github.com/arturayupov/wedding-guest-outfit-finder" target="_blank" rel="noopener">Open-source on GitHub</a> · MIT licensed</p>
+  <p class="small">Data refreshed weekly from a live 2,766-product catalog. <a href="https://huggingface.co/datasets/arturayupov/womens-fashion-catalog" target="_blank" rel="noopener">Dataset</a> · <a href="https://doi.org/10.5281/zenodo.20155974" target="_blank" rel="noopener">DOI 10.5281/zenodo.20155974</a> · <a href="https://www.wikidata.org/wiki/Q139780450" target="_blank" rel="noopener">Wikidata Q139780450</a></p>
+</footer>
+
+</div>
+
+<script>
+const CATALOG_URL = 'https://raw.githubusercontent.com/arturayupov/womens-fashion-catalog-open-data/main/data/products.json';
+
+const state = { step: 1, total: 5, ans: {} };
+let CATALOG = null;
+
+// Pre-fetch in background
+fetch(CATALOG_URL).then(r=>r.json()).then(d => { CATALOG = d; });
+
+function updateProgress() {
+  document.getElementById('progress-bar').style.width = ((state.step-1) / state.total * 100) + '%';
+}
+
+function goToStep(n) {
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  const target = document.querySelector(`.step[data-step="${n}"]`);
+  if (target) {
+    target.classList.add('active');
+    state.step = n;
+    updateProgress();
+    document.getElementById('nav-btns').style.display = n > 1 ? 'flex' : 'none';
+  }
+}
+
+document.querySelectorAll('.opt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const key = btn.dataset.key, val = btn.dataset.val;
+    state.ans[key] = val;
+    btn.parentElement.querySelectorAll('.opt').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    setTimeout(() => {
+      if (state.step < state.total) goToStep(state.step + 1);
+      else showResults();
+    }, 280);
+  });
+});
+
+document.getElementById('btn-back').addEventListener('click', () => {
+  if (state.step > 1) goToStep(state.step - 1);
+});
+
+function styleTokens(style) {
+  const map = {
+    romantic: ['floral','romantic','tiered','smocked','puff'],
+    minimal:  ['classic','sleek','clean','minimal','solid','v-neck','simple'],
+    boho:     ['boho','crochet','tiered','flowy','tassel','fringe','smocked','lace'],
+    classic:  ['elegant','chiffon','wrap','sheath','bodycon','classic','tie']
+  };
+  return map[style] || [];
+}
+
+function venueTags(venue, season) {
+  const m = {
+    garden:   ['floral','linen','tiered','midi','smocked','sundress'],
+    beach:    ['flowy','maxi','linen','cover','beach','vacation','tropical'],
+    vineyard: ['midi','wrap','floral','wine','sage','rustic'],
+    church:   ['midi','modest','sleeve','wrap','classic','elegant'],
+    ballroom: ['cocktail','sheath','elegant','formal','chiffon'],
+    cocktail: ['cocktail','bodycon','sheath','sleek','mini','statement']
+  };
+  const seasonalAdd = {
+    spring: ['floral','pastel','light'],
+    summer: ['linen','sundress','cover','sleeveless','tank','maxi'],
+    fall:   ['long sleeve','knit','sweater','dusty','rust','burgundy'],
+    winter: ['velvet','long sleeve','sweater','knit','warm']
+  };
+  return [...(m[venue]||[]), ...(seasonalAdd[season]||[])];
+}
+
+function scoreProduct(p, tokens, budget) {
+  if (!p.price?.min_usd || p.price.min_usd > budget) return -1;
+  if (!p.featured_image_url) return -1;
+  // require dress-ish product types
+  const pt = (p.product_type || '').toLowerCase();
+  if (!/(dress|jumpsuit|romper|two-piece)/.test(pt)) return -1;
+  const hay = [(p.title||''), (p.tags||[]).join(' '), (p.description||'').slice(0,400)].join(' ').toLowerCase();
+  let s = 0;
+  for (const t of tokens) if (hay.includes(t.toLowerCase())) s += 1;
+  // boost for high rating + reviews
+  s += (p.reviews?.rating || 0) * 0.3;
+  s += Math.min((p.reviews?.count || 0), 8) * 0.1;
+  return s;
+}
+
+function buildTips(ans) {
+  const { venue, season, time, style } = ans;
+  const tips = [];
+  if (venue === 'garden' && season === 'summer') tips.push('Garden + summer = stay <strong>breathable</strong>: linen, cotton, chiffon. Wedge or block heel for grass.');
+  if (venue === 'beach') tips.push('Beach venue = <strong>flat sandals</strong> or barefoot. Lightweight wrap for breeze.');
+  if (venue === 'vineyard') tips.push('Vineyard = <strong>block heel only</strong>, never stilettos. Cardigan for evening drop.');
+  if (venue === 'church') tips.push('Church = <strong>cover shoulders</strong> (wrap, light cardigan, sleeves) — respect ceremony.');
+  if (venue === 'ballroom') tips.push('Ballroom evening = <strong>midi or floor-length</strong>. Statement earrings, small clutch.');
+  if (venue === 'cocktail') tips.push('Modern cocktail = bolder colors okay. <strong>Knee to midi length</strong>.');
+  if (time === 'evening') tips.push('Evening lets you go <strong>richer in color</strong> — jewel tones, navy, deep red.');
+  if (season === 'winter') tips.push('Winter = <strong>long sleeve or 3/4</strong>, deeper colors, warm fabrics.');
+  tips.push('<strong>Avoid pure white</strong>, ivory, cream, blush — these compete with the bride.');
+  tips.push('<strong>Avoid black</strong> at outdoor / daytime weddings.');
+  return tips;
+}
+
+async function showResults() {
+  document.getElementById('quiz').style.display = 'none';
+  document.getElementById('loader').style.display = 'block';
+
+  // Wait for catalog (might be in flight)
+  if (!CATALOG) {
+    try { CATALOG = await fetch(CATALOG_URL).then(r=>r.json()); } catch(e) { CATALOG = []; }
+  }
+
+  const ans = state.ans;
+  const tokens = [...venueTags(ans.venue, ans.season), ...styleTokens(ans.style)];
+  const budget = parseInt(ans.budget) || 100;
+
+  const scored = CATALOG
+    .map(p => ({ p, s: scoreProduct(p, tokens, budget) }))
+    .filter(x => x.s > 0)
+    .sort((a,b) => b.s - a.s);
+
+  // de-dupe by product_type to maximize variety
+  const picked = [];
+  const seenTypes = new Set();
+  for (const x of scored) {
+    const pt = (x.p.product_type || '?').toLowerCase();
+    if (seenTypes.has(pt) && picked.length >= 2) continue;
+    picked.push(x.p);
+    seenTypes.add(pt);
+    if (picked.length === 4) break;
+  }
+  // top up if needed
+  while (picked.length < 4 && scored.length > picked.length) {
+    picked.push(scored[picked.length].p);
+  }
+
+  document.getElementById('loader').style.display = 'none';
+  document.getElementById('result').classList.add('active');
+
+  const venueLbl = { garden: 'Garden', beach: 'Beach', vineyard: 'Vineyard', church: 'Church / Chapel', ballroom: 'Ballroom', cocktail: 'Rooftop / Cocktail' }[ans.venue];
+  const seasonLbl = ans.season[0].toUpperCase() + ans.season.slice(1);
+  document.getElementById('result-sub').innerHTML = `${seasonLbl} · ${venueLbl} · ${ans.time === 'day' ? 'Daytime' : 'Evening'} · under $${ans.budget} · ${ans.style}`;
+
+  const grid = document.getElementById('result-grid');
+  grid.innerHTML = '';
+  if (picked.length === 0) {
+    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:30px;font-family:Inter,sans-serif">No exact matches in your budget. Try raising it or <a href="https://livostyle.com/collections/wedding-guest-dresses" style="color:var(--accent-dark)">browse all 65 wedding dresses →</a></p>';
+  } else {
+    picked.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      const img = p.featured_image_url ? p.featured_image_url.split('?')[0] + '?width=400&height=400&crop=center' : '';
+      card.innerHTML = `
+        <img src="${img}" alt="${(p.title||'').replace(/"/g,'&quot;')}" loading="lazy">
+        <div class="info">
+          <h3>${p.title || 'Product'}</h3>
+          <div class="price">$${p.price?.min_usd?.toFixed(0) ?? '?'}</div>
+          ${p.reviews?.rating ? `<div class="rating">★ ${p.reviews.rating.toFixed(1)} · ${p.reviews.count || 0} reviews</div>` : ''}
+        </div>
+        <a href="${p.url}?utm_source=outfit-finder&utm_medium=tool&utm_campaign=wedding-guest" target="_blank" rel="noopener">View →</a>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  const tips = buildTips(ans);
+  document.getElementById('result-tips').innerHTML = `<h3>Styling notes for your scenario</h3><ul>${tips.map(t => `<li>${t}</li>`).join('')}</ul>`;
+  document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
